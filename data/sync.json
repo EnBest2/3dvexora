@@ -1,7 +1,7 @@
 {
-  "studio": "3DVEXORA",
-  "exported_at": "2026-11-28T12:02:34.395456",
-  "device": "PC",
+  "studio": "3DVEXORA Studio",
+  "exported_at": "2026-11-29T11:27:14.748Z",
+  "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
     "studio_subtitle": "3D PRINTING STUDIO",
@@ -10,12 +10,12 @@
     "currency": "Ft",
     "printer_name": "Bambu Lab A1 + AMS Lite",
     "printer_avg_power_watts": 120,
-    "electricity_kwh_cost": 70.0,
-    "default_profit_margin_percent": 100.0,
-    "tax_rate_percent": 0.0,
-    "vinted_discount_2_items": 10.0,
-    "vinted_discount_3_items": 15.0,
-    "vinted_discount_5_items": 20.0,
+    "electricity_kwh_cost": 70,
+    "default_profit_margin_percent": 100,
+    "tax_rate_percent": 0,
+    "vinted_discount_2_items": 10,
+    "vinted_discount_3_items": 15,
+    "vinted_discount_5_items": 20,
     "github_user": "EnBest2",
     "github_repo": "3dvexora",
     "github_pages_url": "https://enbest2.github.io/3dvexora/",
@@ -28,9 +28,9 @@
       "material": "PLA",
       "color_name": "Fehér Matt",
       "color_hex": "#ffffff",
-      "spool_weight_g": 1000.0,
-      "spool_price_huf": 4880.0,
-      "remaining_g": 1000.0,
+      "spool_weight_g": 1000,
+      "spool_price_huf": 4880,
+      "remaining_g": 1000,
       "notes": "",
       "created_at": "2026-11-11 11:32:21",
       "cost_per_gram": 4.88
@@ -41,9 +41,9 @@
       "material": "PLA",
       "color_name": "Red Matt",
       "color_hex": "#ff0000",
-      "spool_weight_g": 1000.0,
-      "spool_price_huf": 4880.0,
-      "remaining_g": 1000.0,
+      "spool_weight_g": 1000,
+      "spool_price_huf": 4880,
+      "remaining_g": 1000,
       "notes": "",
       "created_at": "2026-11-11 11:32:40",
       "cost_per_gram": 4.88
@@ -54,9 +54,9 @@
       "material": "PLA",
       "color_name": "Fekete Matt",
       "color_hex": "#0a0a0a",
-      "spool_weight_g": 1000.0,
-      "spool_price_huf": 4150.0,
-      "remaining_g": 1000.0,
+      "spool_weight_g": 1000,
+      "spool_price_huf": 4150,
+      "remaining_g": 1000,
       "notes": "",
       "created_at": "2026-11-11 11:33:18",
       "cost_per_gram": 4.15
@@ -67,9 +67,9 @@
       "material": "PLA",
       "color_name": "Fekete Matt",
       "color_hex": "#000000",
-      "spool_weight_g": 1000.0,
-      "spool_price_huf": 4990.0,
-      "remaining_g": 1000.0,
+      "spool_weight_g": 1000,
+      "spool_price_huf": 4990,
+      "remaining_g": 1000,
       "notes": "",
       "created_at": "2026-11-15 10:15:12",
       "cost_per_gram": 4.99
@@ -80,9 +80,9 @@
       "material": "PLA",
       "color_name": "Csokoládé Barna",
       "color_hex": "#82400d",
-      "spool_weight_g": 1000.0,
-      "spool_price_huf": 4880.0,
-      "remaining_g": 1000.0,
+      "spool_weight_g": 1000,
+      "spool_price_huf": 4880,
+      "remaining_g": 1000,
       "notes": "",
       "created_at": "2026-11-15 17:33:34",
       "cost_per_gram": 4.88
@@ -104,8 +104,8 @@
           "project_id": 12,
           "name": "szarvasgyertya.gcode",
           "quantity": 1,
-          "print_hours": 8.0,
-          "print_minutes": 40.0,
+          "print_hours": 8,
+          "print_minutes": 40,
           "profit_margin_percent": 120.4,
           "filament_assignments": [
             {
@@ -240,13 +240,13 @@
               }
             ]
           },
-          "total_price_huf": 2000.0,
+          "total_price_huf": 2000,
           "items_on_plate": 1,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 2000.0
+      "total_price_huf": 2000
     },
     {
       "id": 11,
@@ -263,9 +263,9 @@
           "project_id": 11,
           "name": "sálasszarvasgcode.gcode",
           "quantity": 1,
-          "print_hours": 6.0,
-          "print_minutes": 48.0,
-          "profit_margin_percent": 112.0,
+          "print_hours": 6,
+          "print_minutes": 48,
+          "profit_margin_percent": 112,
           "filament_assignments": [
             {
               "slot": 1,
@@ -399,13 +399,13 @@
               }
             ]
           },
-          "total_price_huf": 1000.0,
+          "total_price_huf": 1000,
           "items_on_plate": 1,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 1000.0
+      "total_price_huf": 1000
     },
     {
       "id": 9,
@@ -422,8 +422,8 @@
           "project_id": 9,
           "name": "Szarvas.gcode",
           "quantity": 1,
-          "print_hours": 4.0,
-          "print_minutes": 39.0,
+          "print_hours": 4,
+          "print_minutes": 39,
           "profit_margin_percent": 249.1,
           "filament_assignments": [
             {
@@ -504,13 +504,13 @@
               }
             ]
           },
-          "total_price_huf": 900.0,
+          "total_price_huf": 900,
           "items_on_plate": 1,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 900.0
+      "total_price_huf": 900
     },
     {
       "id": 10,
@@ -527,9 +527,9 @@
           "project_id": 10,
           "name": "Kutya.gcode",
           "quantity": 1,
-          "print_hours": 11.0,
-          "print_minutes": 20.0,
-          "profit_margin_percent": 373.0,
+          "print_hours": 11,
+          "print_minutes": 20,
+          "profit_margin_percent": 373,
           "filament_assignments": [
             {
               "slot": 1,
@@ -639,13 +639,13 @@
               }
             ]
           },
-          "total_price_huf": 900.0,
+          "total_price_huf": 900,
           "items_on_plate": 4,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 900.0
+      "total_price_huf": 900
     },
     {
       "id": 8,
@@ -662,9 +662,9 @@
           "project_id": 8,
           "name": "GTALogo",
           "quantity": 1,
-          "print_hours": 6.0,
-          "print_minutes": 29.0,
-          "profit_margin_percent": 240.0,
+          "print_hours": 6,
+          "print_minutes": 29,
+          "profit_margin_percent": 240,
           "filament_assignments": [
             {
               "slot": 1,
@@ -754,13 +754,13 @@
               }
             ]
           },
-          "total_price_huf": 2511.0,
+          "total_price_huf": 2511,
           "items_on_plate": 1,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 2511.0
+      "total_price_huf": 2511
     },
     {
       "id": 7,
@@ -777,9 +777,9 @@
           "project_id": 7,
           "name": "cica3db.gcode",
           "quantity": 1,
-          "print_hours": 13.0,
-          "print_minutes": 52.0,
-          "profit_margin_percent": 100.0,
+          "print_hours": 13,
+          "print_minutes": 52,
+          "profit_margin_percent": 100,
           "filament_assignments": [
             {
               "slot": 1,
@@ -899,13 +899,13 @@
               }
             ]
           },
-          "total_price_huf": 593.0,
+          "total_price_huf": 593,
           "items_on_plate": 3,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 593.0
+      "total_price_huf": 593
     },
     {
       "id": 6,
@@ -922,9 +922,9 @@
           "project_id": 6,
           "name": "santa_cat_ams.gcode",
           "quantity": 1,
-          "print_hours": 18.0,
-          "print_minutes": 50.0,
-          "profit_margin_percent": 240.0,
+          "print_hours": 18,
+          "print_minutes": 50,
+          "profit_margin_percent": 240,
           "filament_assignments": [
             {
               "slot": 1,
@@ -1044,13 +1044,13 @@
               }
             ]
           },
-          "total_price_huf": 662.0,
+          "total_price_huf": 662,
           "items_on_plate": 6,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 662.0
+      "total_price_huf": 662
     },
     {
       "id": 3,
@@ -1067,9 +1067,9 @@
           "project_id": 3,
           "name": "Medve",
           "quantity": 1,
-          "print_hours": 5.0,
-          "print_minutes": 34.0,
-          "profit_margin_percent": 100.0,
+          "print_hours": 5,
+          "print_minutes": 34,
+          "profit_margin_percent": 100,
           "filament_assignments": [
             {
               "slot": 1,
@@ -1169,30 +1169,56 @@
               }
             ]
           },
-          "total_price_huf": 797.0,
+          "total_price_huf": 797,
           "items_on_plate": 1,
-          "discount_percent": 0.0
+          "discount_percent": 0
         }
       ],
       "items_count": 1,
-      "total_price_huf": 797.0
+      "total_price_huf": 797
     }
   ],
   "sales": [
+    {
+      "id": 17,
+      "sale_date": "2026-11-29",
+      "buyer_name": "",
+      "channel": "Vinted",
+      "notes": "",
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 190,
+      "profit_huf": 710,
+      "profit_margin_percent": 373.7,
+      "discount_percent": 0,
+      "original_list_price_huf": 900,
+      "items_count": 1,
+      "items_summary": "Kutya.gcode (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 10,
+          "item_name": "Kutya.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 190,
+          "total_cost_huf": 190,
+          "unit_sale_price_huf": 900
+        }
+      ]
+    },
     {
       "id": 16,
       "sale_date": "2026-11-23",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 1805.0,
-      "total_cost_huf": 662.0,
-      "profit_huf": 1143.0,
+      "total_sale_price_huf": 1805,
+      "total_cost_huf": 662,
+      "profit_huf": 1143,
       "profit_margin_percent": 172.66,
       "notes": "",
       "created_at": "2026-11-23 08:00:20",
       "updated_at": "2026-11-23 08:00:20",
-      "discount_percent": 5.0,
-      "original_list_price_huf": 1900.0,
+      "discount_percent": 5,
+      "original_list_price_huf": 1900,
       "items": [
         {
           "id": 17,
@@ -1200,9 +1226,9 @@
           "project_id": 11,
           "item_name": "sálasszarvasgcode.gcode",
           "quantity": 1,
-          "unit_cost_huf": 472.0,
-          "total_cost_huf": 472.0,
-          "unit_sale_price_huf": 1000.0
+          "unit_cost_huf": 472,
+          "total_cost_huf": 472,
+          "unit_sale_price_huf": 1000
         },
         {
           "id": 18,
@@ -1210,9 +1236,9 @@
           "project_id": 10,
           "item_name": "Kutya.gcode",
           "quantity": 1,
-          "unit_cost_huf": 190.0,
-          "total_cost_huf": 190.0,
-          "unit_sale_price_huf": 900.0
+          "unit_cost_huf": 190,
+          "total_cost_huf": 190,
+          "unit_sale_price_huf": 900
         }
       ],
       "items_count": 2,
@@ -1224,15 +1250,15 @@
       "sale_date": "2026-11-21",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 297.0,
-      "profit_huf": 603.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 297,
+      "profit_huf": 603,
       "profit_margin_percent": 203.03,
       "notes": "",
       "created_at": "2026-11-21 21:30:12",
       "updated_at": "2026-11-21 21:30:12",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 16,
@@ -1240,9 +1266,9 @@
           "project_id": 7,
           "item_name": "cica3db",
           "quantity": 1,
-          "unit_cost_huf": 297.0,
-          "total_cost_huf": 297.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 297,
+          "total_cost_huf": 297,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1254,15 +1280,15 @@
       "sale_date": "2026-11-21",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 258.0,
-      "profit_huf": 642.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 258,
+      "profit_huf": 642,
       "profit_margin_percent": 248.84,
       "notes": "",
       "created_at": "2026-11-21 21:29:35",
       "updated_at": "2026-11-21 21:29:35",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 15,
@@ -1270,9 +1296,9 @@
           "project_id": 9,
           "item_name": "Szarvas.gcode",
           "quantity": 1,
-          "unit_cost_huf": 258.0,
-          "total_cost_huf": 258.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1284,15 +1310,15 @@
       "sale_date": "2026-11-21",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 258.0,
-      "profit_huf": 642.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 258,
+      "profit_huf": 642,
       "profit_margin_percent": 248.84,
       "notes": "",
       "created_at": "2026-11-21 18:29:12",
       "updated_at": "2026-11-21 18:29:12",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 14,
@@ -1300,9 +1326,9 @@
           "project_id": 9,
           "item_name": "Szarvas.gcode",
           "quantity": 1,
-          "unit_cost_huf": 258.0,
-          "total_cost_huf": 258.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1314,15 +1340,15 @@
       "sale_date": "2026-11-17",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 258.0,
-      "profit_huf": 642.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 258,
+      "profit_huf": 642,
       "profit_margin_percent": 248.84,
       "notes": "",
       "created_at": "2026-11-17 21:11:06",
       "updated_at": "2026-11-17 21:11:06",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 12,
@@ -1330,9 +1356,9 @@
           "project_id": 9,
           "item_name": "Szarvas.gcode",
           "quantity": 1,
-          "unit_cost_huf": 258.0,
-          "total_cost_huf": 258.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1344,15 +1370,15 @@
       "sale_date": "2026-11-17",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 258.0,
-      "profit_huf": 642.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 258,
+      "profit_huf": 642,
       "profit_margin_percent": 248.84,
       "notes": "",
       "created_at": "2026-11-17 21:10:39",
       "updated_at": "2026-11-17 21:10:39",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 11,
@@ -1360,9 +1386,9 @@
           "project_id": 9,
           "item_name": "Szarvas.gcode",
           "quantity": 1,
-          "unit_cost_huf": 258.0,
-          "total_cost_huf": 258.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1374,15 +1400,15 @@
       "sale_date": "2026-11-16",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 258.0,
-      "profit_huf": 642.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 258,
+      "profit_huf": 642,
       "profit_margin_percent": 248.84,
       "notes": "",
       "created_at": "2026-11-16 19:59:59",
       "updated_at": "2026-11-16 19:59:59",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 10,
@@ -1390,9 +1416,9 @@
           "project_id": 9,
           "item_name": "Szarvas.gcode",
           "quantity": 1,
-          "unit_cost_huf": 258.0,
-          "total_cost_huf": 258.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1404,15 +1430,15 @@
       "sale_date": "2026-11-15",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 1400.0,
-      "total_cost_huf": 594.0,
-      "profit_huf": 806.0,
+      "total_sale_price_huf": 1400,
+      "total_cost_huf": 594,
+      "profit_huf": 806,
       "profit_margin_percent": 135.69,
       "notes": "",
       "created_at": "2026-11-15 11:06:09",
       "updated_at": "2026-11-15 11:06:09",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 9,
@@ -1420,9 +1446,9 @@
           "project_id": 7,
           "item_name": "cica3db",
           "quantity": 2,
-          "unit_cost_huf": 297.0,
-          "total_cost_huf": 594.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 297,
+          "total_cost_huf": 594,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 2,
@@ -1434,15 +1460,15 @@
       "sale_date": "2026-11-14",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 297.0,
-      "profit_huf": 603.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 297,
+      "profit_huf": 603,
       "profit_margin_percent": 203.03,
       "notes": "",
       "created_at": "2026-11-14 19:12:15",
       "updated_at": "2026-11-14 19:12:15",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 7,
@@ -1450,9 +1476,9 @@
           "project_id": 7,
           "item_name": "cica3db",
           "quantity": 1,
-          "unit_cost_huf": 297.0,
-          "total_cost_huf": 297.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 297,
+          "total_cost_huf": 297,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1464,15 +1490,15 @@
       "sale_date": "2026-11-13",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 1400.0,
-      "total_cost_huf": 594.0,
-      "profit_huf": 806.0,
+      "total_sale_price_huf": 1400,
+      "total_cost_huf": 594,
+      "profit_huf": 806,
       "profit_margin_percent": 135.69,
       "notes": "cica maci",
       "created_at": "2026-11-14 19:08:25",
       "updated_at": "2026-11-14 19:08:25",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 4,
@@ -1480,9 +1506,9 @@
           "project_id": 6,
           "item_name": "santa_cat_ams.gcode",
           "quantity": 1,
-          "unit_cost_huf": 195.0,
-          "total_cost_huf": 195.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 195,
+          "total_cost_huf": 195,
+          "unit_sale_price_huf": 0
         },
         {
           "id": 5,
@@ -1490,9 +1516,9 @@
           "project_id": 3,
           "item_name": "medve",
           "quantity": 1,
-          "unit_cost_huf": 399.0,
-          "total_cost_huf": 399.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 399,
+          "total_cost_huf": 399,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 2,
@@ -1504,15 +1530,15 @@
       "sale_date": "2026-11-13",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 1400.0,
-      "total_cost_huf": 390.0,
-      "profit_huf": 1010.0,
+      "total_sale_price_huf": 1400,
+      "total_cost_huf": 390,
+      "profit_huf": 1010,
       "profit_margin_percent": 258.97,
       "notes": "cica",
       "created_at": "2026-11-14 19:07:22",
       "updated_at": "2026-11-14 19:07:22",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 3,
@@ -1520,9 +1546,9 @@
           "project_id": 6,
           "item_name": "santa_cat_ams.gcode",
           "quantity": 2,
-          "unit_cost_huf": 195.0,
-          "total_cost_huf": 390.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 195,
+          "total_cost_huf": 390,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 2,
@@ -1534,15 +1560,15 @@
       "sale_date": "2026-11-13",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 195.0,
-      "profit_huf": 705.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 195,
+      "profit_huf": 705,
       "profit_margin_percent": 361.54,
       "notes": "cica",
       "created_at": "2026-11-14 19:06:13",
       "updated_at": "2026-11-14 19:06:13",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 2,
@@ -1550,9 +1576,9 @@
           "project_id": 6,
           "item_name": "santa_cat_ams.gcode",
           "quantity": 1,
-          "unit_cost_huf": 195.0,
-          "total_cost_huf": 195.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 195,
+          "total_cost_huf": 195,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1564,15 +1590,15 @@
       "sale_date": "2026-11-12",
       "buyer_name": "",
       "channel": "Vinted",
-      "total_sale_price_huf": 900.0,
-      "total_cost_huf": 399.0,
-      "profit_huf": 501.0,
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 399,
+      "profit_huf": 501,
       "profit_margin_percent": 125.56,
       "notes": "Medve",
       "created_at": "2026-11-14 19:05:15",
       "updated_at": "2026-11-14 19:05:15",
-      "discount_percent": 0.0,
-      "original_list_price_huf": 0.0,
+      "discount_percent": 0,
+      "original_list_price_huf": 0,
       "items": [
         {
           "id": 1,
@@ -1580,9 +1606,9 @@
           "project_id": 3,
           "item_name": "medve",
           "quantity": 1,
-          "unit_cost_huf": 399.0,
-          "total_cost_huf": 399.0,
-          "unit_sale_price_huf": 0.0
+          "unit_cost_huf": 399,
+          "total_cost_huf": 399,
+          "unit_sale_price_huf": 0
         }
       ],
       "items_count": 1,
@@ -1591,12 +1617,12 @@
     }
   ],
   "summary": {
-    "total_sales_count": 13,
-    "total_revenue": 14105.0,
-    "total_cost": 4718.0,
-    "total_profit": 9387.0,
-    "total_items_sold": 17,
-    "avg_profit_margin_percent": 199.0,
-    "avg_order_value": 1085.0
+    "total_revenue": 15005,
+    "total_cost": 4908,
+    "total_profit": 10097,
+    "avg_profit_margin_percent": 205.7,
+    "total_items_sold": 18,
+    "total_sales_count": 14,
+    "avg_order_value": 1072
   }
 }
