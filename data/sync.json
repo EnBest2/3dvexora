@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-11-29T11:27:14.748Z",
+  "exported_at": "2026-11-29T11:27:24.377Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1180,6 +1180,32 @@
   ],
   "sales": [
     {
+      "id": 18,
+      "sale_date": "2026-11-29",
+      "buyer_name": "",
+      "channel": "Vinted",
+      "notes": "",
+      "total_sale_price_huf": 900,
+      "total_cost_huf": 190,
+      "profit_huf": 710,
+      "profit_margin_percent": 373.7,
+      "discount_percent": 0,
+      "original_list_price_huf": 900,
+      "items_count": 1,
+      "items_summary": "Kutya.gcode (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 10,
+          "item_name": "Kutya.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 190,
+          "total_cost_huf": 190,
+          "unit_sale_price_huf": 900
+        }
+      ]
+    },
+    {
       "id": 17,
       "sale_date": "2026-11-29",
       "buyer_name": "",
@@ -1617,12 +1643,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 15005,
-    "total_cost": 4908,
-    "total_profit": 10097,
-    "avg_profit_margin_percent": 205.7,
-    "total_items_sold": 18,
-    "total_sales_count": 14,
-    "avg_order_value": 1072
+    "total_revenue": 15905,
+    "total_cost": 5098,
+    "total_profit": 10807,
+    "avg_profit_margin_percent": 212,
+    "total_items_sold": 19,
+    "total_sales_count": 15,
+    "avg_order_value": 1060
   }
 }
