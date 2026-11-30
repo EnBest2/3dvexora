@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA",
-  "exported_at": "2026-11-30T16:54:25.095991",
+  "exported_at": "2026-11-30T16:57:11.972580",
   "device": "PC",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -19,7 +19,7 @@
     "github_user": "EnBest2",
     "github_repo": "3dvexora",
     "github_pages_url": "https://enbest2.github.io/3dvexora/",
-    "last_cloud_sync": "2026-11-30T15:19:36.561388"
+    "last_cloud_sync": "2026-11-30T16:54:26.359671"
   },
   "filaments": [
     {
@@ -1339,6 +1339,46 @@
   ],
   "sales": [
     {
+      "id": 19,
+      "sale_date": "2026-11-30",
+      "buyer_name": "",
+      "channel": "Vinted",
+      "total_sale_price_huf": 8000.0,
+      "total_cost_huf": 2440.0,
+      "profit_huf": 5560.0,
+      "profit_margin_percent": 227.87,
+      "notes": "",
+      "created_at": "2026-11-30 15:57:08",
+      "updated_at": "2026-11-30 15:57:08",
+      "discount_percent": 0.0,
+      "original_list_price_huf": 8000.0,
+      "items": [
+        {
+          "id": 21,
+          "sale_id": 19,
+          "project_id": 13,
+          "item_name": "elch bemalt.gcode",
+          "quantity": 5,
+          "unit_cost_huf": 230.0,
+          "total_cost_huf": 1150.0,
+          "unit_sale_price_huf": 850.0
+        },
+        {
+          "id": 22,
+          "sale_id": 19,
+          "project_id": 9,
+          "item_name": "Szarvas.gcode",
+          "quantity": 5,
+          "unit_cost_huf": 258.0,
+          "total_cost_huf": 1290.0,
+          "unit_sale_price_huf": 750.0
+        }
+      ],
+      "items_count": 10,
+      "items_summary": "5x elch bemalt.gcode, 5x Szarvas.gcode",
+      "is_bundle": true
+    },
+    {
       "id": 18,
       "sale_date": "2026-11-29",
       "buyer_name": "",
@@ -1810,12 +1850,12 @@
     }
   ],
   "summary": {
-    "total_sales_count": 15,
-    "total_revenue": 15805.0,
-    "total_cost": 5166.0,
-    "total_profit": 10639.0,
-    "total_items_sold": 19,
-    "avg_profit_margin_percent": 205.9,
-    "avg_order_value": 1054.0
+    "total_sales_count": 16,
+    "total_revenue": 23805.0,
+    "total_cost": 7606.0,
+    "total_profit": 16199.0,
+    "total_items_sold": 29,
+    "avg_profit_margin_percent": 213.0,
+    "avg_order_value": 1488.0
   }
 }
