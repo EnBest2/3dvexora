@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-02T21:07:52.364Z",
+  "exported_at": "2026-12-02T21:08:05.092Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1518,6 +1518,32 @@
   ],
   "sales": [
     {
+      "id": 22,
+      "sale_date": "2026-12-02",
+      "buyer_name": "",
+      "channel": "Vinted",
+      "notes": "",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 372,
+      "profit_huf": 628,
+      "profit_margin_percent": 168.8,
+      "discount_percent": 0,
+      "original_list_price_huf": 1000,
+      "items_count": 1,
+      "items_summary": "macska 3gcode.gcode (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 14,
+          "item_name": "macska 3gcode.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 372,
+          "total_cost_huf": 372,
+          "unit_sale_price_huf": 1000
+        }
+      ]
+    },
+    {
       "id": 21,
       "sale_date": "2026-12-02",
       "buyer_name": "",
@@ -2085,12 +2111,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 25705,
-    "total_cost": 8168,
-    "total_profit": 17537,
-    "avg_profit_margin_percent": 214.7,
-    "total_items_sold": 31,
-    "total_sales_count": 18,
-    "avg_order_value": 1428
+    "total_revenue": 26705,
+    "total_cost": 8540,
+    "total_profit": 18165,
+    "avg_profit_margin_percent": 212.7,
+    "total_items_sold": 32,
+    "total_sales_count": 19,
+    "avg_order_value": 1406
   }
 }
