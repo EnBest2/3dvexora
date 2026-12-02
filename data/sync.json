@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA",
-  "exported_at": "2026-12-02T22:04:13.526293",
+  "exported_at": "2026-12-02T22:06:30.517577",
   "device": "PC",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -19,7 +19,7 @@
     "github_user": "EnBest2",
     "github_repo": "3dvexora",
     "github_pages_url": "https://enbest2.github.io/3dvexora/",
-    "last_cloud_sync": "2026-12-01T22:10:56.032593"
+    "last_cloud_sync": "2026-12-02T22:04:14.769327"
   },
   "filaments": [
     {
@@ -89,6 +89,185 @@
     }
   ],
   "projects": [
+    {
+      "id": 14,
+      "project_name": "macska 3gcode.gcode",
+      "client_name": "",
+      "client_contact": "",
+      "notes": "",
+      "status": "Mentve",
+      "created_at": "2026-12-02 21:06:27",
+      "updated_at": "2026-12-02 21:06:27",
+      "items": [
+        {
+          "id": 17,
+          "project_id": 14,
+          "name": "macska 3gcode.gcode",
+          "quantity": 1,
+          "print_hours": 11.0,
+          "print_minutes": 28.0,
+          "profit_margin_percent": 168.7,
+          "filament_assignments": [
+            {
+              "slot": 1,
+              "filament_id": 10,
+              "grams": 96
+            },
+            {
+              "slot": 2,
+              "filament_id": 11,
+              "grams": 16.5
+            },
+            {
+              "slot": 3,
+              "filament_id": 10,
+              "grams": 13.8
+            },
+            {
+              "slot": 4,
+              "filament_id": 13,
+              "grams": 4.9
+            },
+            {
+              "slot": 5,
+              "filament_id": 12,
+              "grams": 1.7
+            },
+            {
+              "slot": 6,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 7,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 8,
+              "filament_id": null,
+              "grams": 0
+            }
+          ],
+          "calculation_summary": {
+            "items_on_plate": 2,
+            "quantity": 1,
+            "discount_percent": 0,
+            "vinted_auto_discount": false,
+            "unit_grams": 66.45,
+            "unit_time_formatted": "5ó 44p",
+            "unit_material_cost": 324,
+            "unit_electricity_cost": 48,
+            "unit_net_cost": 372,
+            "unit_profit": 628,
+            "unit_sale_price": 1000,
+            "list_unit_sale_price": 1000,
+            "total_grams": 66.5,
+            "total_print_hours": 5.73,
+            "print_time_formatted": "5ó 44p",
+            "plate_time_formatted": "11ó 28p",
+            "total_kwh_used": 0.688,
+            "total_material_cost": 324,
+            "total_electricity_cost": 48,
+            "total_net_cost": 372,
+            "total_profit": 628,
+            "total_price": 1000,
+            "list_total_price": 1000,
+            "discount_amount_huf": 0,
+            "vinted_tiers": [
+              {
+                "sample_qty": 2,
+                "label": "2 db",
+                "discount_percent": 10,
+                "unit_price": 900,
+                "total_price": 1800,
+                "unit_profit": 528,
+                "total_profit": 1056
+              },
+              {
+                "sample_qty": 3,
+                "label": "3–4 db",
+                "discount_percent": 15,
+                "unit_price": 850,
+                "total_price": 2550,
+                "unit_profit": 478,
+                "total_profit": 1434
+              },
+              {
+                "sample_qty": 5,
+                "label": "5+ db",
+                "discount_percent": 20,
+                "unit_price": 800,
+                "total_price": 4000,
+                "unit_profit": 428,
+                "total_profit": 2140
+              }
+            ],
+            "cost_percentages": {
+              "material": 87.1,
+              "electricity": 12.9
+            },
+            "filaments": [
+              {
+                "slot": 1,
+                "filament_id": 10,
+                "name": "Alzament PLA (Fehér Matt)",
+                "color_hex": "#ffffff",
+                "plate_grams": 96,
+                "unit_grams": 48,
+                "cost_per_g": 4.88,
+                "slot_cost_plate": 468.5
+              },
+              {
+                "slot": 2,
+                "filament_id": 11,
+                "name": "Alzament PLA (Red Matt)",
+                "color_hex": "#ff0000",
+                "plate_grams": 16.5,
+                "unit_grams": 8.25,
+                "cost_per_g": 4.88,
+                "slot_cost_plate": 80.5
+              },
+              {
+                "slot": 3,
+                "filament_id": 10,
+                "name": "Alzament PLA (Fehér Matt)",
+                "color_hex": "#ffffff",
+                "plate_grams": 13.8,
+                "unit_grams": 6.9,
+                "cost_per_g": 4.88,
+                "slot_cost_plate": 67.3
+              },
+              {
+                "slot": 4,
+                "filament_id": 13,
+                "name": "Flashforge PLA (Fekete Matt)",
+                "color_hex": "#000000",
+                "plate_grams": 4.9,
+                "unit_grams": 2.45,
+                "cost_per_g": 4.99,
+                "slot_cost_plate": 24.5
+              },
+              {
+                "slot": 5,
+                "filament_id": 12,
+                "name": "Elegoo PLA (Fekete Matt)",
+                "color_hex": "#0a0a0a",
+                "plate_grams": 1.7,
+                "unit_grams": 0.85,
+                "cost_per_g": 4.15,
+                "slot_cost_plate": 7.1
+              }
+            ]
+          },
+          "total_price_huf": 1000.0,
+          "items_on_plate": 2,
+          "discount_percent": 0.0
+        }
+      ],
+      "items_count": 1,
+      "total_price_huf": 1000.0
+    },
     {
       "id": 13,
       "project_name": "elch bemalt.gcode",
