@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-04T09:32:43.217Z",
+  "exported_at": "2026-12-04T09:32:57.151Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1687,6 +1687,32 @@
   ],
   "sales": [
     {
+      "id": 24,
+      "sale_date": "2026-12-04",
+      "buyer_name": "",
+      "channel": "Személyes / Ismerős",
+      "notes": "",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 230,
+      "profit_huf": 770,
+      "profit_margin_percent": 334.8,
+      "discount_percent": 0,
+      "original_list_price_huf": 1000,
+      "items_count": 1,
+      "items_summary": "elch bemalt.gcode (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 13,
+          "item_name": "elch bemalt.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 230,
+          "total_cost_huf": 230,
+          "unit_sale_price_huf": 1000
+        }
+      ]
+    },
+    {
       "id": 23,
       "sale_date": "2026-12-04",
       "buyer_name": "",
@@ -2314,12 +2340,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 27705,
-    "total_cost": 8798,
-    "total_profit": 18907,
-    "avg_profit_margin_percent": 214.9,
-    "total_items_sold": 33,
-    "total_sales_count": 20,
-    "avg_order_value": 1385
+    "total_revenue": 28705,
+    "total_cost": 9028,
+    "total_profit": 19677,
+    "avg_profit_margin_percent": 218,
+    "total_items_sold": 34,
+    "total_sales_count": 21,
+    "avg_order_value": 1367
   }
 }
