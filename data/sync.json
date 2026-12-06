@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-06T15:37:07.255Z",
+  "exported_at": "2026-12-06T15:37:57.359Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1687,6 +1687,32 @@
   ],
   "sales": [
     {
+      "id": 26,
+      "sale_date": "2026-12-06",
+      "buyer_name": "",
+      "channel": "Vinted",
+      "notes": "",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 65,
+      "profit_huf": 935,
+      "profit_margin_percent": 1438.5,
+      "discount_percent": 0,
+      "original_list_price_huf": 1000,
+      "items_count": 1,
+      "items_summary": "szarvasos kider tartó gcode.gcode (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 15,
+          "item_name": "szarvasos kider tartó gcode.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 65,
+          "total_cost_huf": 65,
+          "unit_sale_price_huf": 1000
+        }
+      ]
+    },
+    {
       "id": 25,
       "sale_date": "2026-12-06",
       "buyer_name": "",
@@ -2374,12 +2400,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 29705,
-    "total_cost": 9427,
-    "total_profit": 20278,
-    "avg_profit_margin_percent": 215.1,
-    "total_items_sold": 35,
-    "total_sales_count": 22,
-    "avg_order_value": 1350
+    "total_revenue": 30705,
+    "total_cost": 9492,
+    "total_profit": 21213,
+    "avg_profit_margin_percent": 223.5,
+    "total_items_sold": 36,
+    "total_sales_count": 23,
+    "avg_order_value": 1335
   }
 }
