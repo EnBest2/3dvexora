@@ -2614,15 +2614,45 @@
       "items_count": 1,
       "items_summary": "1x medve",
       "is_bundle": false
+    },
+    {
+      "id": 29,
+      "sale_date": "2026-12-09",
+      "buyer_name": "nagyamon",
+      "channel": "Vinted",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 372,
+      "profit_huf": 628,
+      "profit_margin_percent": 168.82,
+      "notes": "Kötött mintás fehér cica asztali dísz",
+      "created_at": "2026-12-10 00:15:32",
+      "updated_at": "2026-12-10 00:15:32",
+      "discount_percent": 0,
+      "original_list_price_huf": 1000,
+      "items": [
+        {
+          "id": 33,
+          "sale_id": 29,
+          "project_id": 14,
+          "item_name": "macska 3gcode.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 372,
+          "total_cost_huf": 372,
+          "unit_sale_price_huf": 1000
+        }
+      ],
+      "items_count": 1,
+      "items_summary": "1x macska 3gcode.gcode",
+      "is_bundle": false
     }
   ],
   "summary": {
-    "total_revenue": 34510,
-    "total_cost": 10779,
-    "total_profit": 23731,
-    "avg_profit_margin_percent": 220.2,
-    "total_items_sold": 40,
-    "total_sales_count": 25,
-    "avg_order_value": 1380
+    "total_revenue": 35510,
+    "total_cost": 11151,
+    "total_profit": 24359,
+    "avg_profit_margin_percent": 218.4,
+    "total_items_sold": 41,
+    "total_sales_count": 26,
+    "avg_order_value": 1366
   }
 }
