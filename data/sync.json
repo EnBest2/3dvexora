@@ -1826,6 +1826,36 @@
   ],
   "sales": [
     {
+      "id": 29,
+      "sale_date": "2026-12-09",
+      "buyer_name": "nagyamon",
+      "channel": "Vinted",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 372,
+      "profit_huf": 628,
+      "profit_margin_percent": 168.82,
+      "notes": "Kötött mintás fehér cica asztali dísz",
+      "created_at": "2026-12-10 00:15:32",
+      "updated_at": "2026-12-10 00:15:32",
+      "discount_percent": 0,
+      "original_list_price_huf": 1000,
+      "items": [
+        {
+          "id": 33,
+          "sale_id": 29,
+          "project_id": 14,
+          "item_name": "macska 3gcode.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 372,
+          "total_cost_huf": 372,
+          "unit_sale_price_huf": 1000
+        }
+      ],
+      "items_count": 1,
+      "items_summary": "1x macska 3gcode.gcode",
+      "is_bundle": false
+    },
+    {
       "id": 28,
       "sale_date": "2026-12-07",
       "buyer_name": "",
@@ -2613,36 +2643,6 @@
       ],
       "items_count": 1,
       "items_summary": "1x medve",
-      "is_bundle": false
-    },
-    {
-      "id": 29,
-      "sale_date": "2026-12-09",
-      "buyer_name": "nagyamon",
-      "channel": "Vinted",
-      "total_sale_price_huf": 1000,
-      "total_cost_huf": 372,
-      "profit_huf": 628,
-      "profit_margin_percent": 168.82,
-      "notes": "Kötött mintás fehér cica asztali dísz",
-      "created_at": "2026-12-10 00:15:32",
-      "updated_at": "2026-12-10 00:15:32",
-      "discount_percent": 0,
-      "original_list_price_huf": 1000,
-      "items": [
-        {
-          "id": 33,
-          "sale_id": 29,
-          "project_id": 14,
-          "item_name": "macska 3gcode.gcode",
-          "quantity": 1,
-          "unit_cost_huf": 372,
-          "total_cost_huf": 372,
-          "unit_sale_price_huf": 1000
-        }
-      ],
-      "items_count": 1,
-      "items_summary": "1x macska 3gcode.gcode",
       "is_bundle": false
     }
   ],
