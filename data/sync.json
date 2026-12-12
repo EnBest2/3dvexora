@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-08T23:12:48.334Z",
+  "exported_at": "2026-12-12T18:42:00.919Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1826,6 +1826,40 @@
   ],
   "sales": [
     {
+      "id": 30,
+      "sale_date": "2026-12-11",
+      "buyer_name": "pohar1998",
+      "channel": "Vinted",
+      "notes": "Szarvas+sálas szarvas",
+      "total_sale_price_huf": 1900,
+      "total_cost_huf": 730,
+      "profit_huf": 1170,
+      "profit_margin_percent": 160.3,
+      "discount_percent": 5,
+      "original_list_price_huf": 2000,
+      "items_count": 2,
+      "items_summary": "Szarvas.gcode (1x), sálasszarvasgcode.gcode (1x)",
+      "is_bundle": true,
+      "items": [
+        {
+          "project_id": 9,
+          "item_name": "Szarvas.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 258,
+          "total_cost_huf": 258,
+          "unit_sale_price_huf": 1000
+        },
+        {
+          "project_id": 11,
+          "item_name": "sálasszarvasgcode.gcode",
+          "quantity": 1,
+          "unit_cost_huf": 472,
+          "total_cost_huf": 472,
+          "unit_sale_price_huf": 1000
+        }
+      ]
+    },
+    {
       "id": 29,
       "sale_date": "2026-12-09",
       "buyer_name": "nagyamon",
@@ -2647,12 +2681,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 35510,
-    "total_cost": 11151,
-    "total_profit": 24359,
-    "avg_profit_margin_percent": 218.4,
-    "total_items_sold": 41,
-    "total_sales_count": 26,
-    "avg_order_value": 1366
+    "total_revenue": 37410,
+    "total_cost": 11881,
+    "total_profit": 25529,
+    "avg_profit_margin_percent": 214.9,
+    "total_items_sold": 43,
+    "total_sales_count": 27,
+    "avg_order_value": 1386
   }
 }
