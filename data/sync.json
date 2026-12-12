@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-12T18:43:41.249Z",
+  "exported_at": "2026-12-12T18:44:43.970Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1826,6 +1826,32 @@
   ],
   "sales": [
     {
+      "id": 32,
+      "sale_date": "2026-12-12",
+      "buyer_name": "frod075",
+      "channel": "Vinted",
+      "notes": "1 db cica",
+      "total_sale_price_huf": 1000,
+      "total_cost_huf": 297,
+      "profit_huf": 703,
+      "profit_margin_percent": 236.7,
+      "discount_percent": 0,
+      "original_list_price_huf": 593,
+      "items_count": 1,
+      "items_summary": "cica3db (1x)",
+      "is_bundle": false,
+      "items": [
+        {
+          "project_id": 7,
+          "item_name": "cica3db",
+          "quantity": 1,
+          "unit_cost_huf": 297,
+          "total_cost_huf": 297,
+          "unit_sale_price_huf": 593
+        }
+      ]
+    },
+    {
       "id": 31,
       "sale_date": "2026-12-11",
       "buyer_name": "csillakiss200",
@@ -2707,12 +2733,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 38410,
-    "total_cost": 12178,
-    "total_profit": 26232,
-    "avg_profit_margin_percent": 215.4,
-    "total_items_sold": 44,
-    "total_sales_count": 28,
-    "avg_order_value": 1372
+    "total_revenue": 39410,
+    "total_cost": 12475,
+    "total_profit": 26935,
+    "avg_profit_margin_percent": 215.9,
+    "total_items_sold": 45,
+    "total_sales_count": 29,
+    "avg_order_value": 1359
   }
 }
