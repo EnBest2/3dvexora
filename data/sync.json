@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA Studio",
-  "exported_at": "2026-12-12T18:44:43.970Z",
+  "exported_at": "2026-12-12T18:46:20.449Z",
   "device": "3DVEXORA PWA",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -1826,6 +1826,40 @@
   ],
   "sales": [
     {
+      "id": 33,
+      "sale_date": "2026-12-12",
+      "buyer_name": "Kiscsacsi01",
+      "channel": "Vinted",
+      "notes": "1 db cica+1 db maci",
+      "total_sale_price_huf": 1900,
+      "total_cost_huf": 696,
+      "profit_huf": 1204,
+      "profit_margin_percent": 173,
+      "discount_percent": 5,
+      "original_list_price_huf": 2000,
+      "items_count": 2,
+      "items_summary": "cica3db (1x), medve (1x)",
+      "is_bundle": true,
+      "items": [
+        {
+          "project_id": 7,
+          "item_name": "cica3db",
+          "quantity": 1,
+          "unit_cost_huf": 297,
+          "total_cost_huf": 297,
+          "unit_sale_price_huf": 1000
+        },
+        {
+          "project_id": 3,
+          "item_name": "medve",
+          "quantity": 1,
+          "unit_cost_huf": 399,
+          "total_cost_huf": 399,
+          "unit_sale_price_huf": 1000
+        }
+      ]
+    },
+    {
       "id": 32,
       "sale_date": "2026-12-12",
       "buyer_name": "frod075",
@@ -2733,12 +2767,12 @@
     }
   ],
   "summary": {
-    "total_revenue": 39410,
-    "total_cost": 12475,
-    "total_profit": 26935,
-    "avg_profit_margin_percent": 215.9,
-    "total_items_sold": 45,
-    "total_sales_count": 29,
-    "avg_order_value": 1359
+    "total_revenue": 41310,
+    "total_cost": 13171,
+    "total_profit": 28139,
+    "avg_profit_margin_percent": 213.6,
+    "total_items_sold": 47,
+    "total_sales_count": 30,
+    "avg_order_value": 1377
   }
 }
