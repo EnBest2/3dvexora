@@ -3,12 +3,12 @@
  * Gyors betöltés, offline működés és iPhone PWA támogatás.
  */
 
-const CACHE_NAME = '3dvexora-pwa-v8';
+const CACHE_NAME = '3dvexora-pwa-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/style.css?v=8',
-  './js/app.js?v=8',
+  './css/style.css?v=9',
+  './js/app.js?v=9',
   './manifest.json',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
