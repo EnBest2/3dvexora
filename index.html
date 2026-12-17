@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0B0C10">
   
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -724,17 +724,63 @@
     <!-- TAB 5: ÁRAJÁNLAT -->
     <section id="tab-quote" class="tab-pane">
       <div class="card quote-actions no-print" style="margin-bottom:16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-          <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
-            <div>
-              <label>Szállítási Költség (Ft)</label>
-              <input type="number" id="quote-ship-cost" value="0" placeholder="pl. 1990" style="width:140px; max-width:100%;" oninput="renderQuoteView()">
+        <div class="quote-builder-controls">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
+            <div style="display:flex; gap:14px; align-items:flex-end; flex-wrap:wrap; flex:1 1 280px;">
+              <div style="flex:1 1 180px; min-width:0;">
+                <label>Megrendelő Neve</label>
+                <input type="text" id="quote-client-input" placeholder="pl. Kiss Péter" oninput="onQuoteClientInput(this.value)">
+              </div>
+              <div>
+                <label>Szállítási Költség (Ft)</label>
+                <input type="number" id="quote-ship-cost" value="0" min="0" step="1" placeholder="pl. 1990" style="width:140px; max-width:100%;" oninput="renderQuoteView()">
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearQuoteItems()" title="Aktuális kalkulációra állítás / lista ürítése">
+                🧹 Alaphelyzet
+              </button>
+              <button type="button" class="btn btn-primary" onclick="window.print()">
+                🖨️ Nyomtatás / PDF Mentése
+              </button>
             </div>
           </div>
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-primary" onclick="window.print()">
-              🖨️ Nyomtatás / PDF Mentése
+
+          <div class="quote-add-bar">
+            <select id="quote-add-project-select">
+              <option value="">-- Válassz mentett projektet hozzáadásra --</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addSelectedProjectToQuote()">
+              ➕ Projekt Hozzáadása
             </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addCurrentCalcToQuote()" title="A Kalkulátorban jelenleg nyitott modell felvétele">
+              🧮 Aktuális Kalkuláció
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addCustomQuoteItem()">
+              ✏️ Egyedi Tétel
+            </button>
+          </div>
+
+          <div id="quote-items-editor" class="quote-editor-list">
+            <!-- JS generálja az árajánlat tételeit -->
+          </div>
+
+          <div class="vinted-discount-panel" style="margin-bottom:0;">
+            <div class="vinted-panel-header">
+              <span>🏷️ Ajánlat Csomagkedvezmény (több darab / több projekt esetén)</span>
+              <span class="badge-discount" id="quote-discount-badge">0% (Alapár)</span>
+            </div>
+            <div class="vinted-chip-group">
+              <button type="button" class="vinted-chip-btn active" data-quote-disc="0" onclick="setQuoteDiscountMode('fixed', 0)">0%</button>
+              <button type="button" class="vinted-chip-btn" data-quote-disc="auto" onclick="setQuoteDiscountMode('auto')" title="Darabszám alapján automatikus: 2db -10%, 3-4db -15%, 5+db -20%">⚡ Auto</button>
+              <button type="button" class="vinted-chip-btn" data-quote-disc="10" onclick="setQuoteDiscountMode('fixed', 10)">-10%</button>
+              <button type="button" class="vinted-chip-btn" data-quote-disc="15" onclick="setQuoteDiscountMode('fixed', 15)">-15%</button>
+              <button type="button" class="vinted-chip-btn" data-quote-disc="20" onclick="setQuoteDiscountMode('fixed', 20)">-20%</button>
+              <div style="display:inline-flex; align-items:center; gap:3px;">
+                <input type="number" id="quote-discount-custom" min="0" max="90" step="1" value="0" class="vinted-custom-input" oninput="onQuoteCustomDiscountInput(this.value)" title="Egyedi kedvezmény (%)">
+                <span style="font-size:11px; color:var(--text-muted); font-weight:700;">%</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -853,6 +899,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=7"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>
