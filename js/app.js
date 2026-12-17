@@ -1703,7 +1703,7 @@ function updateQuoteProjectDropdown() {
   const sel = document.getElementById("quote-add-project-select");
   if (!sel) return;
   const currentVal = sel.value;
-  let html = `<option value="">-- Válassz mentett projektet hozzáadásra --</option>`;
+  let html = `<option value="">-- Válassz mentett projektet (azonnal hozzáadja) --</option>`;
   (AppState.projects || []).forEach(p => {
     const qIt = buildQuoteItemFromProject(p);
     html += `<option value="${p.id}">${escapeHtmlAttr(qIt.name)} (${qIt.unit_sale_price.toLocaleString('hu-HU')} Ft / db)</option>`;
@@ -1727,10 +1727,23 @@ function addProjectToQuote(projId, switchToTab = false) {
   }
 }
 
+function onQuoteProjectSelectChange(sel) {
+  if (!sel || !sel.value) return;
+  addProjectToQuote(sel.value, false);
+  window._lastQuoteSelectAutoAddedAt = Date.now();
+  sel.value = "";
+}
+
 function addSelectedProjectToQuote() {
   const sel = document.getElementById("quote-add-project-select");
   if (!sel || !sel.value) {
+    // Ha az imént választásból azonnal bekerült a tétel, ne dobjunk felesleges hibaüzenetet
+    if (Date.now() - (window._lastQuoteSelectAutoAddedAt || 0) < 3500) {
+      if (sel) sel.focus();
+      return;
+    }
     alert("Kérlek válassz ki egy mentett projektet a listából!");
+    if (sel) sel.focus();
     return;
   }
   addProjectToQuote(sel.value, false);
