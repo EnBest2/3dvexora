@@ -10,6 +10,11 @@ const AppState = {
   sales: [],
   salesSummary: {},
   saleProducts: [],
+  quoteItems: [],
+  quoteDiscountMode: "fixed",
+  quoteDiscountPercent: 0,
+  quoteClientName: null,
+  quoteManualDiscount: false,
   saleDiscountMode: "auto",
   saleDiscountPercent: 0,
   saleManualPriceOverride: false,
@@ -383,7 +388,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         .then(regs => regs.forEach(r => r.unregister()))
         .catch(() => {});
     } else {
-      navigator.serviceWorker.register('./sw.js?v=7')
+      navigator.serviceWorker.register('./sw.js?v=8')
         .then(reg => {
           if (reg && typeof reg.update === 'function') reg.update();
           console.log('3DVEXORA Service Worker aktív:', reg.scope);
@@ -400,6 +405,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     populateSettingsForm();
     renderFilamentTable();
     renderProjectsList();
+    updateQuoteProjectDropdown();
     renderSalesKpis();
     renderSalesTable();
     updateSaleProductsDropdowns();
@@ -606,6 +612,7 @@ async function loadProjects() {
   if (Array.isArray(data)) {
     AppState.projects = data;
     renderProjectsList();
+    updateQuoteProjectDropdown();
     loadSales();
   }
 }
@@ -1343,6 +1350,9 @@ function renderProjectsList() {
               <button class="btn btn-secondary btn-sm" onclick="openQuoteForProject(${p.id})">
                 📑 Árajánlat
               </button>
+              <button class="btn btn-secondary btn-sm" onclick="addProjectToQuote(${p.id}, true)" title="Hozzáadás a meglévő árajánlathoz több tételhez">
+                ➕ Ajánlathoz
+              </button>
               <button class="btn btn-danger btn-sm" onclick="deleteProjectFromDb(${p.id})">
                 🗑️
               </button>
@@ -1404,9 +1414,26 @@ function loadProjectIntoCalc(projId) {
   document.querySelector('.nav-btn[data-tab="tab-calc"]').click();
 }
 
+function escapeHtmlAttr(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function openQuoteForProject(projId) {
-  loadProjectIntoCalc(projId);
-  document.querySelector('.nav-btn[data-tab="tab-quote"]').click();
+  const proj = (AppState.projects || []).find(p => Number(p.id) === Number(projId));
+  if (!proj) return;
+  const qItem = buildQuoteItemFromProject(proj);
+  AppState.quoteItems = [qItem];
+  const calc = proj.items?.[0]?.calculation_summary;
+  const discPct = Number(proj.items?.[0]?.discount_percent ?? calc?.discount_percent ?? 0) || 0;
+  AppState.quoteDiscountMode = calc?.vinted_auto_discount ? "auto" : "fixed";
+  AppState.quoteDiscountPercent = discPct;
+  AppState.quoteManualDiscount = discPct > 0 || !!calc?.vinted_auto_discount;
+  AppState.quoteClientName = proj.client_name || "";
+  document.querySelector('.nav-btn[data-tab="tab-quote"]')?.click();
 }
 
 async function deleteProjectFromDb(projId) {
@@ -1622,25 +1649,299 @@ async function saveSettingsSubmit(event) {
   }
 }
 
-// --- Quotation Generator ---
-function renderQuoteView() {
+// --- Quotation Generator (Multi-Project & Unlimited Items) ---
+function buildQuoteItemFromProject(proj) {
+  const item = (proj.items && proj.items.length > 0) ? proj.items[0] : null;
+  const calc = item ? item.calculation_summary : null;
+  const qty = Math.max(1, parseInt(item?.quantity) || 1);
+  const unitPrice = calc
+    ? Math.round(Number(calc.list_unit_sale_price || calc.unit_sale_price) || 0)
+    : Math.round((Number(proj.total_price_huf) || 0) / qty);
+  return {
+    uid: `qp-${proj.id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    project_id: proj.id,
+    name: proj.project_name || item?.name || "Modell",
+    quantity: qty,
+    unit_sale_price: unitPrice
+  };
+}
+
+function buildQuoteItemFromCurrentCalc() {
+  const item = AppState.currentItem;
+  const calc = item.calc || calculateItemCostClient(item, AppState.settings);
+  return {
+    uid: `qc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    project_id: AppState.currentProject.id || null,
+    name: item.name || AppState.currentProject.project_name || "Modell 1",
+    quantity: Math.max(1, parseInt(item.quantity) || 1),
+    unit_sale_price: Math.round(Number(calc.list_unit_sale_price ?? calc.unit_sale_price) || 0)
+  };
+}
+
+function hasRealCalcData() {
+  const hasGrams = (AppState.currentItem.filament_assignments || []).some(fa => (parseFloat(fa.grams) || 0) > 0);
+  return !!(AppState.currentProject.id || hasGrams || (AppState.currentItem.name && AppState.currentItem.name !== "Modell 1"));
+}
+
+function seedQuoteItemsIfNeeded(includeDefaultCalc = false) {
+  if (AppState.quoteItems.length > 0) return;
+  if (includeDefaultCalc || hasRealCalcData()) {
+    AppState.quoteItems = [buildQuoteItemFromCurrentCalc()];
+    if (!AppState.quoteManualDiscount) {
+      const calcDisc = Number(AppState.currentItem.calc?.discount_percent ?? AppState.currentItem.discount_percent ?? 0) || 0;
+      AppState.quoteDiscountMode = AppState.currentItem.vinted_auto_discount ? "auto" : "fixed";
+      AppState.quoteDiscountPercent = calcDisc;
+    }
+  }
+}
+
+function getEffectiveQuoteItems() {
+  return AppState.quoteItems.length > 0 ? AppState.quoteItems : [buildQuoteItemFromCurrentCalc()];
+}
+
+function updateQuoteProjectDropdown() {
+  const sel = document.getElementById("quote-add-project-select");
+  if (!sel) return;
+  const currentVal = sel.value;
+  let html = `<option value="">-- Válassz mentett projektet hozzáadásra --</option>`;
+  (AppState.projects || []).forEach(p => {
+    const qIt = buildQuoteItemFromProject(p);
+    html += `<option value="${p.id}">${escapeHtmlAttr(qIt.name)} (${qIt.unit_sale_price.toLocaleString('hu-HU')} Ft / db)</option>`;
+  });
+  sel.innerHTML = html;
+  if (currentVal) sel.value = currentVal;
+}
+
+function addProjectToQuote(projId, switchToTab = false) {
+  const proj = (AppState.projects || []).find(p => Number(p.id) === Number(projId));
+  if (!proj) return;
+  seedQuoteItemsIfNeeded(false);
+  AppState.quoteItems.push(buildQuoteItemFromProject(proj));
+  if (!AppState.quoteClientName && proj.client_name) {
+    AppState.quoteClientName = proj.client_name;
+  }
+  if (switchToTab) {
+    document.querySelector('.nav-btn[data-tab="tab-quote"]')?.click();
+  } else {
+    renderQuoteView();
+  }
+}
+
+function addSelectedProjectToQuote() {
+  const sel = document.getElementById("quote-add-project-select");
+  if (!sel || !sel.value) {
+    alert("Kérlek válassz ki egy mentett projektet a listából!");
+    return;
+  }
+  addProjectToQuote(sel.value, false);
+  sel.value = "";
+}
+
+function addCurrentCalcToQuote() {
+  seedQuoteItemsIfNeeded(false);
+  AppState.quoteItems.push(buildQuoteItemFromCurrentCalc());
+  renderQuoteView();
+}
+
+function addCustomQuoteItem() {
+  seedQuoteItemsIfNeeded(false);
+  AppState.quoteItems.push({
+    uid: `qcustom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    project_id: null,
+    name: "Egyedi 3D Modell",
+    quantity: 1,
+    unit_sale_price: 0
+  });
+  renderQuoteView();
+}
+
+function updateQuoteItemField(idx, field, rawVal) {
+  seedQuoteItemsIfNeeded(true);
+  const item = AppState.quoteItems[idx];
+  if (!item) return;
+
+  if (field === "name") {
+    item.name = String(rawVal || "");
+  } else if (field === "quantity") {
+    item.quantity = Math.max(1, parseInt(rawVal) || 1);
+  } else if (field === "unit_sale_price") {
+    item.unit_sale_price = Math.max(0, Math.round(parseFloat(rawVal) || 0));
+  }
+
+  const rowTotalEl = document.querySelector(`[data-quote-row-total="${idx}"]`);
+  if (rowTotalEl) {
+    const rowSum = Math.round((item.quantity || 1) * (item.unit_sale_price || 0));
+    rowTotalEl.innerText = `${rowSum.toLocaleString('hu-HU')} Ft`;
+  }
+  renderQuotePaperOnly();
+}
+
+function removeQuoteItem(idx) {
+  seedQuoteItemsIfNeeded(true);
+  AppState.quoteItems.splice(idx, 1);
+  if (AppState.quoteItems.length === 0) {
+    AppState.quoteManualDiscount = false;
+    AppState.quoteDiscountMode = "fixed";
+    AppState.quoteDiscountPercent = 0;
+  }
+  renderQuoteView();
+}
+
+function clearQuoteItems() {
+  AppState.quoteItems = [];
+  AppState.quoteDiscountMode = "fixed";
+  AppState.quoteDiscountPercent = 0;
+  AppState.quoteManualDiscount = false;
+  AppState.quoteClientName = null;
+  const shipEl = document.getElementById("quote-ship-cost");
+  if (shipEl) shipEl.value = "0";
+  renderQuoteView();
+}
+
+function onQuoteClientInput(val) {
+  AppState.quoteClientName = val;
+  renderQuotePaperOnly();
+}
+
+function setQuoteDiscountMode(mode, pct = 0) {
+  AppState.quoteManualDiscount = true;
+  if (mode === "auto") {
+    AppState.quoteDiscountMode = "auto";
+  } else {
+    AppState.quoteDiscountMode = "fixed";
+    AppState.quoteDiscountPercent = Math.max(0, Math.min(90, parseFloat(pct) || 0));
+  }
+  renderQuoteView();
+}
+
+function onQuoteCustomDiscountInput(rawVal) {
+  AppState.quoteManualDiscount = true;
+  AppState.quoteDiscountMode = "fixed";
+  AppState.quoteDiscountPercent = Math.max(0, Math.min(90, parseFloat(rawVal) || 0));
+  renderQuotePaperOnly();
+}
+
+function renderQuoteItemsEditor() {
+  const editor = document.getElementById("quote-items-editor");
+  if (!editor) return;
+
+  const items = getEffectiveQuoteItems();
+  const isPreviewFromCalc = AppState.quoteItems.length === 0;
+
+  editor.innerHTML = items.map((it, idx) => {
+    const rowSum = Math.round((it.quantity || 1) * (it.unit_sale_price || 0));
+    return `
+      <div class="quote-editor-row">
+        <div class="quote-editor-name">
+          <span class="sale-mobile-label">Tétel / Projekt neve ${isPreviewFromCalc ? '(Kalkulátor)' : ''}</span>
+          <input type="text" value="${escapeHtmlAttr(it.name)}" placeholder="Modell neve"
+                 oninput="updateQuoteItemField(${idx}, 'name', this.value)" style="font-size:13px; padding:6px 8px;">
+        </div>
+        <div>
+          <span class="sale-mobile-label">Db</span>
+          <input type="number" min="1" step="1" value="${it.quantity}"
+                 oninput="updateQuoteItemField(${idx}, 'quantity', this.value)" style="font-size:13px; font-weight:700; text-align:center; padding:6px;">
+        </div>
+        <div>
+          <span class="sale-mobile-label">Egységár (Ft/db)</span>
+          <input type="number" min="0" step="1" value="${it.unit_sale_price}"
+                 oninput="updateQuoteItemField(${idx}, 'unit_sale_price', this.value)" style="font-size:13px; font-weight:700; text-align:right; color:var(--orange-primary); padding:6px 8px;">
+        </div>
+        <div class="quote-editor-actions">
+          <div style="text-align:right; font-weight:700; font-size:13px; color:var(--silver-primary); white-space:nowrap;">
+            <span class="sale-mobile-label" style="text-align:left; margin-bottom:0;">Összesen:</span>
+            <span data-quote-row-total="${idx}">${rowSum.toLocaleString('hu-HU')} Ft</span>
+          </div>
+          <div style="text-align:center;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="removeQuoteItem(${idx})" title="Tétel eltávolítása" style="padding:5px 8px;">
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateQuoteDiscountControls(totalQty, discountPct) {
+  const isAuto = AppState.quoteItems.length === 0 && !AppState.quoteManualDiscount
+    ? !!AppState.currentItem.vinted_auto_discount
+    : AppState.quoteDiscountMode === "auto";
+
+  const badge = document.getElementById("quote-discount-badge");
+  if (badge) {
+    if (discountPct > 0) {
+      badge.innerText = isAuto ? `⚡ Auto (${totalQty} db): -${discountPct}%` : `🏷️ -${discountPct}%`;
+    } else {
+      badge.innerText = isAuto ? `⚡ Auto (${totalQty} db): 0%` : `0% (Alapár)`;
+    }
+  }
+
+  document.querySelectorAll("[data-quote-disc]").forEach(btn => {
+    const val = btn.getAttribute("data-quote-disc");
+    const active = val === "auto" ? isAuto : (!isAuto && Number(val) === discountPct);
+    btn.classList.toggle("active", active);
+  });
+
+  const customEl = document.getElementById("quote-discount-custom");
+  if (customEl && document.activeElement !== customEl) {
+    customEl.value = discountPct;
+  }
+}
+
+function renderQuotePaperOnly() {
   const container = document.getElementById("quote-document-container");
   if (!container) return;
 
-  const item = AppState.currentItem;
-  const calc = item.calc || { unit_sale_price: 0, total_price: 0 };
-  const shipCost = parseFloat(document.getElementById("quote-ship-cost")?.value) || 0;
-  const grandTotal = calc.total_price + shipCost;
+  const items = getEffectiveQuoteItems();
+  const totalQty = items.reduce((acc, it) => acc + Math.max(1, parseInt(it.quantity) || 1), 0);
+  const listSubtotal = items.reduce((acc, it) => acc + Math.round((Math.max(1, parseInt(it.quantity) || 1)) * Math.max(0, Number(it.unit_sale_price) || 0)), 0);
+
+  let discountPct = 0;
+  if (AppState.quoteItems.length === 0 && !AppState.quoteManualDiscount) {
+    const c = AppState.currentItem.calc || calculateItemCostClient(AppState.currentItem, AppState.settings);
+    discountPct = Number(c.discount_percent) || 0;
+  } else if (AppState.quoteDiscountMode === "auto") {
+    discountPct = getVintedDiscountForQuantity(totalQty, AppState.settings);
+  } else {
+    discountPct = Math.max(0, Math.min(90, Number(AppState.quoteDiscountPercent) || 0));
+  }
+
+  updateQuoteDiscountControls(totalQty, discountPct);
+
+  const printingTotal = Math.round(listSubtotal * (1 - discountPct / 100));
+  const discountAmount = Math.max(0, listSubtotal - printingTotal);
+  const shipCost = Math.max(0, parseFloat(document.getElementById("quote-ship-cost")?.value) || 0);
+  const grandTotal = printingTotal + shipCost;
 
   const today = new Date().toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' });
-  const quoteNum = `3DV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  if (!AppState.currentQuoteNumber) {
+    AppState.currentQuoteNumber = `3DV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  }
+  const quoteNum = AppState.currentQuoteNumber;
 
-  const filText = item.filament_assignments
-    .filter(fa => fa.grams > 0)
-    .map(fa => {
-      const f = AppState.filaments.find(x => x.id === fa.filament_id);
-      return f ? `${f.brand} ${f.material} (${f.color_name})` : `Slot #${fa.slot}`;
-    }).join(', ') || '3D Nyomtatási filament';
+  const rawClient = AppState.quoteClientName !== null ? AppState.quoteClientName : AppState.currentProject.client_name;
+  const clientDisplay = (rawClient || "").trim() || "Tisztelt Megrendelőnk";
+  const projectSummaryLabel = items.length > 1
+    ? `Projektek (${items.length} db): <strong>${items.map(it => escapeHtmlAttr(it.name)).join(', ')}</strong>`
+    : `Projekt: <strong>${escapeHtmlAttr(items[0]?.name || AppState.currentProject.project_name)}</strong>`;
+
+  const rawEmail = AppState.settings?.studio_email;
+  const studioEmail = (!rawEmail || rawEmail === 'info@3dvexora.hu') ? '3dvexora3d@gmail.com' : rawEmail;
+
+  const rowsHtml = items.map(it => {
+    const qty = Math.max(1, parseInt(it.quantity) || 1);
+    const unitPrice = Math.max(0, Math.round(Number(it.unit_sale_price) || 0));
+    const rowSum = Math.round(qty * unitPrice);
+    return `
+      <tr style="border-bottom:1px solid #E2E8F0;">
+        <td style="padding:12px 10px;"><strong>${escapeHtmlAttr(it.name)}</strong></td>
+        <td style="padding:12px 10px; text-align:center;"><strong>${qty} db</strong></td>
+        <td style="padding:12px 10px; text-align:right; white-space:nowrap;">${unitPrice.toLocaleString('hu-HU')} Ft / db</td>
+        <td style="padding:12px 10px; text-align:right; font-weight:700; color:#FF6E00; white-space:nowrap;">${rowSum.toLocaleString('hu-HU')} Ft</td>
+      </tr>
+    `;
+  }).join('');
 
   container.innerHTML = `
     <div class="quote-paper">
@@ -1653,7 +1954,7 @@ function renderQuoteView() {
             3D Printing Studio • Bambu Lab Precision
           </p>
           <p style="font-size:12px; color:#4A5568; margin-top:4px;">
-            Email: ${(!AppState.settings.studio_email || AppState.settings.studio_email === 'info@3dvexora.hu') ? '3dvexora3d@gmail.com' : AppState.settings.studio_email}
+            Email: ${escapeHtmlAttr(studioEmail)}
           </p>
         </div>
         <div>
@@ -1665,10 +1966,10 @@ function renderQuoteView() {
         <div>
           <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#718096; margin-bottom:3px;">Megrendelő</div>
           <div style="font-size:16px; font-weight:700; color:#1A202C;">
-            ${AppState.currentProject.client_name || 'Tisztelt Megrendelőnk'}
+            ${escapeHtmlAttr(clientDisplay)}
           </div>
           <div style="font-size:13px; color:#4A5568; word-break:break-word;">
-            Projekt: <strong>${AppState.currentProject.project_name}</strong>
+            ${projectSummaryLabel}
           </div>
         </div>
         <div class="quote-meta-right" style="text-align:right;">
@@ -1683,38 +1984,31 @@ function renderQuoteView() {
           <thead>
             <tr style="background:#F7FAFC; border-bottom:2px solid #CBD5E0; text-align:left; font-size:11px; text-transform:uppercase; color:#4A5568;">
               <th style="padding:10px;">Tétel / Modell</th>
-              <th style="padding:10px;">Anyag & Szín (AMS)</th>
               <th style="padding:10px; text-align:center;">Mennyiség</th>
               <th style="padding:10px; text-align:right;">Egységár (1 db)</th>
               <th style="padding:10px; text-align:right;">Összesen</th>
             </tr>
           </thead>
           <tbody>
-            <tr style="border-bottom:1px solid #E2E8F0;">
-              <td style="padding:12px 10px;"><strong>${item.name}</strong></td>
-              <td style="padding:12px 10px; color:#4A5568; font-size:12px;">${filText}</td>
-              <td style="padding:12px 10px; text-align:center;"><strong>${item.quantity} db</strong></td>
-              <td style="padding:12px 10px; text-align:right; white-space:nowrap;">${calc.unit_sale_price.toLocaleString('hu-HU')} Ft / db</td>
-              <td style="padding:12px 10px; text-align:right; font-weight:700; color:#FF6E00; white-space:nowrap;">${calc.total_price.toLocaleString('hu-HU')} Ft</td>
-            </tr>
+            ${rowsHtml}
           </tbody>
         </table>
       </div>
 
       <div class="quote-totals-box">
-        ${(calc.discount_percent > 0 && calc.discount_amount_huf > 0) ? `
+        ${(discountPct > 0 && discountAmount > 0) ? `
           <div style="display:flex; justify-content:space-between; padding:4px 0; color:#718096;">
             <span>Eredeti listaár:</span>
-            <span style="text-decoration:line-through;">${(calc.list_total_price || calc.total_price).toLocaleString('hu-HU')} Ft</span>
+            <span style="text-decoration:line-through;">${listSubtotal.toLocaleString('hu-HU')} Ft</span>
           </div>
           <div style="display:flex; justify-content:space-between; padding:4px 0; color:#0284C7; font-weight:700;">
-            <span>🏷️ Csomagkedvezmény (-${calc.discount_percent}%):</span>
-            <span>-${calc.discount_amount_huf.toLocaleString('hu-HU')} Ft</span>
+            <span>🏷️ Csomagkedvezmény (-${discountPct}%):</span>
+            <span>-${discountAmount.toLocaleString('hu-HU')} Ft</span>
           </div>
         ` : ''}
         <div style="display:flex; justify-content:space-between; padding:5px 0;">
           <span>Nyomtatási díj:</span>
-          <strong>${calc.total_price.toLocaleString('hu-HU')} Ft</strong>
+          <strong>${printingTotal.toLocaleString('hu-HU')} Ft</strong>
         </div>
         ${shipCost > 0 ? `
           <div style="display:flex; justify-content:space-between; padding:5px 0;">
@@ -1744,6 +2038,19 @@ function renderQuoteView() {
       </div>
     </div>
   `;
+}
+
+function renderQuoteView() {
+  updateQuoteProjectDropdown();
+  const clientInput = document.getElementById("quote-client-input");
+  const expectedClient = AppState.quoteClientName !== null
+    ? AppState.quoteClientName
+    : (AppState.currentProject.client_name || "");
+  if (clientInput && document.activeElement !== clientInput) {
+    clientInput.value = expectedClient;
+  }
+  renderQuoteItemsEditor();
+  renderQuotePaperOnly();
 }
 
 // ==========================================
@@ -2470,6 +2777,7 @@ function refreshAllCloudViews() {
   renderFilamentTable();
   renderAmsSlots();
   renderProjectsList();
+  updateQuoteProjectDropdown();
   renderSalesKpis();
   renderSalesTable();
   updateSaleProductsDropdowns();
