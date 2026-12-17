@@ -1,6 +1,6 @@
 {
   "studio": "3DVEXORA",
-  "exported_at": "2026-12-17T18:34:14.772940",
+  "exported_at": "2026-12-17T18:36:59.813844",
   "device": "PC",
   "settings": {
     "studio_name": "3DVEXORA",
@@ -19,7 +19,7 @@
     "github_user": "EnBest2",
     "github_repo": "3dvexora",
     "github_pages_url": "https://enbest2.github.io/3dvexora/",
-    "last_cloud_sync": "2026-12-17T18:29:26.800122"
+    "last_cloud_sync": "2026-12-17T18:34:16.366121"
   },
   "filaments": [
     {
@@ -89,6 +89,145 @@
     }
   ],
   "projects": [
+    {
+      "id": 18,
+      "project_name": "Tarató",
+      "client_name": "Hegyessy Árpi",
+      "client_contact": "",
+      "notes": "",
+      "status": "Mentve",
+      "created_at": "2026-12-17 17:36:56",
+      "updated_at": "2026-12-17 17:36:56",
+      "items": [
+        {
+          "id": 21,
+          "project_id": 18,
+          "name": "Tartó 31cm",
+          "quantity": 1,
+          "print_hours": 4.0,
+          "print_minutes": 9.0,
+          "profit_margin_percent": 1767.9,
+          "filament_assignments": [
+            {
+              "slot": 1,
+              "filament_id": 12,
+              "grams": 94.8
+            },
+            {
+              "slot": 2,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 3,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 4,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 5,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 6,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 7,
+              "filament_id": null,
+              "grams": 0
+            },
+            {
+              "slot": 8,
+              "filament_id": null,
+              "grams": 0
+            }
+          ],
+          "calculation_summary": {
+            "items_on_plate": 1,
+            "quantity": 1,
+            "discount_percent": 0,
+            "vinted_auto_discount": false,
+            "unit_grams": 94.8,
+            "unit_time_formatted": "4ó 9p",
+            "unit_material_cost": 393,
+            "unit_electricity_cost": 35,
+            "unit_net_cost": 428,
+            "unit_profit": 7572,
+            "unit_sale_price": 8000,
+            "list_unit_sale_price": 8000,
+            "total_grams": 94.8,
+            "total_print_hours": 4.15,
+            "print_time_formatted": "4ó 9p",
+            "plate_time_formatted": "4ó 9p",
+            "total_kwh_used": 0.498,
+            "total_material_cost": 393,
+            "total_electricity_cost": 35,
+            "total_net_cost": 428,
+            "total_profit": 7572,
+            "total_price": 8000,
+            "list_total_price": 8000,
+            "discount_amount_huf": 0,
+            "vinted_tiers": [
+              {
+                "sample_qty": 2,
+                "label": "2 db",
+                "discount_percent": 10,
+                "unit_price": 7200,
+                "total_price": 14400,
+                "unit_profit": 6772,
+                "total_profit": 13543
+              },
+              {
+                "sample_qty": 3,
+                "label": "3–4 db",
+                "discount_percent": 15,
+                "unit_price": 6800,
+                "total_price": 20400,
+                "unit_profit": 6372,
+                "total_profit": 19115
+              },
+              {
+                "sample_qty": 5,
+                "label": "5+ db",
+                "discount_percent": 20,
+                "unit_price": 6400,
+                "total_price": 32000,
+                "unit_profit": 5972,
+                "total_profit": 29858
+              }
+            ],
+            "cost_percentages": {
+              "material": 91.9,
+              "electricity": 8.1
+            },
+            "filaments": [
+              {
+                "slot": 1,
+                "filament_id": 12,
+                "name": "Elegoo PLA (Fekete Matt)",
+                "color_hex": "#0a0a0a",
+                "plate_grams": 94.8,
+                "unit_grams": 94.8,
+                "cost_per_g": 4.15,
+                "slot_cost_plate": 393.4
+              }
+            ]
+          },
+          "total_price_huf": 8000.0,
+          "items_on_plate": 1,
+          "discount_percent": 0.0
+        }
+      ],
+      "items_count": 1,
+      "total_price_huf": 8000.0
+    },
     {
       "id": 17,
       "project_name": "Tarató",
