@@ -941,6 +941,70 @@ input:focus, select:focus, textarea:focus {
   padding-top: 10px;
 }
 
+/* Quote Multi-Project Builder */
+.quote-builder-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote-add-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.quote-add-bar select {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.quote-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quote-editor-row {
+  display: grid;
+  grid-template-columns: 2fr 90px 120px 100px 38px;
+  gap: 8px;
+  align-items: center;
+  background: var(--bg-card-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.quote-editor-row > * {
+  min-width: 0;
+}
+
+.quote-editor-actions {
+  display: contents;
+}
+
+@media (max-width: 768px) {
+  .quote-editor-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .quote-editor-name {
+    grid-column: 1 / -1;
+  }
+  .quote-editor-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 6px;
+  }
+}
+
 .sale-item-row:hover {
   border-color: rgba(255, 110, 0, 0.3);
 }
@@ -1267,7 +1331,7 @@ input:focus, select:focus, textarea:focus {
 
 @media print {
   body { background: #FFFFFF !important; color: #000000 !important; }
-  .app-header, .quote-actions, .no-print { display: none !important; }
+  .app-header, .quote-actions, .no-print, .mobile-bottom-nav { display: none !important; }
   .app-main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
   .tab-pane { display: none !important; }
   #tab-quote { display: block !important; }
