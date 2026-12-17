@@ -383,7 +383,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         .then(regs => regs.forEach(r => r.unregister()))
         .catch(() => {});
     } else {
-      navigator.serviceWorker.register('./sw.js?v=5')
+      navigator.serviceWorker.register('./sw.js?v=7')
         .then(reg => {
           if (reg && typeof reg.update === 'function') reg.update();
           console.log('3DVEXORA Service Worker aktív:', reg.scope);
@@ -1580,6 +1580,8 @@ function populateSettingsForm() {
   setVal("set-vinted-2", s.vinted_discount_2_items ?? 10);
   setVal("set-vinted-3", s.vinted_discount_3_items ?? 15);
   setVal("set-vinted-5", s.vinted_discount_5_items ?? 20);
+  const rawEmail = s.studio_email;
+  setVal("set-email", (!rawEmail || rawEmail === "info@3dvexora.hu") ? "3dvexora3d@gmail.com" : rawEmail);
 }
 
 async function saveSettingsSubmit(event) {
@@ -1596,7 +1598,8 @@ async function saveSettingsSubmit(event) {
     tax_rate_percent: toNum(form.tax, 0),
     vinted_discount_2_items: Math.max(0, Math.min(90, toNum(form.vinted2, 10))),
     vinted_discount_3_items: Math.max(0, Math.min(90, toNum(form.vinted3, 15))),
-    vinted_discount_5_items: Math.max(0, Math.min(90, toNum(form.vinted5, 20)))
+    vinted_discount_5_items: Math.max(0, Math.min(90, toNum(form.vinted5, 20))),
+    studio_email: (form.email?.value || "").trim() || "3dvexora3d@gmail.com"
   };
 
   if (isCloudMode()) {
@@ -1650,7 +1653,7 @@ function renderQuoteView() {
             3D Printing Studio • Bambu Lab Precision
           </p>
           <p style="font-size:12px; color:#4A5568; margin-top:4px;">
-            Email: ${AppState.settings.studio_email || 'info@3dvexora.hu'}
+            Email: ${(!AppState.settings.studio_email || AppState.settings.studio_email === 'info@3dvexora.hu') ? '3dvexora3d@gmail.com' : AppState.settings.studio_email}
           </p>
         </div>
         <div>
@@ -1718,15 +1721,25 @@ function renderQuoteView() {
             <span>Szállítási díj:</span>
             <span>${shipCost.toLocaleString('hu-HU')} Ft</span>
           </div>
-        ` : ''}
+        ` : `
+          <div style="display:flex; justify-content:space-between; padding:5px 0; color:#718096; font-size:12px;">
+            <span>Szállítási díj:</span>
+            <span><strong>Nem tartalmazza</strong></span>
+          </div>
+        `}
         <div style="display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid #CBD5E0; margin-top:6px; font-size:18px; font-weight:800; color:#FF6E00;">
           <span>Fizetendő végösszeg:</span>
           <span>${grandTotal.toLocaleString('hu-HU')} Ft</span>
         </div>
+        ${shipCost <= 0 ? `
+          <div style="margin-top:8px; padding:7px 10px; background:#FFFBEB; border:1px solid #F6AD55; border-radius:4px; font-size:12px; color:#9C4221; font-weight:700; text-align:center;">
+            ℹ️ A feltüntetett ár a szállítást nem tartalmazza!
+          </div>
+        ` : ''}
       </div>
 
       <div style="margin-top:40px; padding-top:16px; border-top:1px solid #E2E8F0; font-size:11px; color:#718096; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-        <div>Köszönjük a megrendelést! • 3DVEXORA 3D Printing Studio</div>
+        <div>Köszönjük a megrendelést! • 3DVEXORA 3D Printing Studio${shipCost <= 0 ? ' • Az ár a szállítást nem tartalmazza' : ''}</div>
         <div>Érvényes: 14 napig</div>
       </div>
     </div>
